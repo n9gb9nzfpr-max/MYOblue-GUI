@@ -1,0 +1,9 @@
+# Core (required)
+numpy>=1.24
+pandas>=2.0
+
+# Optional: live price downloads via `--ticker`. Not needed for synthetic/CSV.
+# yfinance>=0.2
+
+# Optional: run the test suite with pytest instead of the built-in runner.
+# pytest>=7.0
