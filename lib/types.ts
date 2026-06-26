@@ -84,3 +84,66 @@ export interface ScreenResult {
   expectedMove: string;
   catalyst: string;
 }
+
+// ─── Charting (Section 2) ──────────────────────────────────────────────────────
+export type ChartRange = "1D" | "1W" | "1M" | "3M" | "1Y";
+
+export interface OHLCBar {
+  t: number; // epoch ms
+  o: number;
+  h: number;
+  l: number;
+  c: number;
+  v: number;
+}
+
+// ─── Accounts (Section 4) ──────────────────────────────────────────────────────
+export interface Profile {
+  id: string;
+  email: string | null;
+  subscription_status: "free" | "pro" | "trialing" | "past_due" | "canceled";
+  stripe_customer_id: string | null;
+  predictions_used_today: number;
+  predictions_reset_at: string | null;
+}
+
+export interface WatchlistItem {
+  id: string;
+  user_id: string;
+  ticker: string;
+  created_at: string;
+}
+
+export interface PredictionRecord {
+  id: string;
+  user_id: string;
+  ticker: string;
+  signal: string;
+  confidence: number;
+  price_target: string | null;
+  price_at_prediction: number | null;
+  summary: string | null;
+  payload: Analysis | null;
+  created_at: string;
+}
+
+export interface Position {
+  id: string;
+  user_id: string;
+  ticker: string;
+  shares: number;
+  avg_cost: number;
+  created_at: string;
+}
+
+export interface Alert {
+  id: string;
+  user_id: string;
+  ticker: string;
+  type: "price_above" | "price_below" | "signal_change";
+  threshold: number | null;
+  last_signal: string | null;
+  active: boolean;
+  triggered_at: string | null;
+  created_at: string;
+}

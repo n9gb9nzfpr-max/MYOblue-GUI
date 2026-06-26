@@ -3,5 +3,17 @@
   "framework": "nextjs",
   "buildCommand": "next build",
   "installCommand": "npm install",
-  "regions": ["iad1"]
+  "regions": ["iad1"],
+  "crons": [
+    {
+      "path": "/api/cron/check-alerts",
+      "schedule": "*/15 * * * *"
+    }
+  ],
+  "functions": {
+    "app/api/analyze/route.ts": { "maxDuration": 60 },
+    "app/api/screen/route.ts": { "maxDuration": 60 },
+    "app/api/stream/route.ts": { "maxDuration": 60 },
+    "app/api/cron/check-alerts/route.ts": { "maxDuration": 60 }
+  }
 }

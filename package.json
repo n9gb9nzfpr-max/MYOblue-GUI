@@ -1,5 +1,5 @@
 {
-  "name": "pulse-stock-prediction",
+  "name": "divine-stock-prediction",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,9 +9,17 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.65.0",
+    "@stripe/stripe-js": "^4.10.0",
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.45.4",
     "next": "14.2.5",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "recharts": "^2.13.3",
+    "resend": "^4.0.1",
+    "server-only": "^0.0.1",
+    "stripe": "^17.4.0"
   },
   "devDependencies": {
     "@types/node": "20.14.10",
