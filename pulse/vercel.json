@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/alerts/check",
+      "schedule": "*/5 * * * *"
+    }
+  ],
+  "functions": {
+    "app/api/analyze/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/screen/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}

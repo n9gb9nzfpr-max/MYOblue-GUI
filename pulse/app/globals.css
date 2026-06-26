@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --green: #00FF41;
+  --red:   #FF3131;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin:     0;
+  padding:    0;
+  background: #000000;
+  color:      #E8E8E8;
+  font-family: -apple-system, "SF Pro Display", BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, textarea, button, select {
+  font-family: inherit;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1;   }
+  50%       { opacity: 0.3; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.fade-up   { animation: fadeUp 0.25s ease; }
+.pulse-dot { animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+/* Skeleton loader */
+.skeleton {
+  background:          linear-gradient(90deg, #111 25%, #1a1a1a 50%, #111 75%);
+  background-size:     200% 100%;
+  animation:           shimmer 1.5s infinite;
+  border-radius:       4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 3px; }
+::-webkit-scrollbar-thumb { background: #222; border-radius: 2px; }
+
+/* Placeholder */
+input::placeholder, textarea::placeholder { color: #333; }
